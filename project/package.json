@@ -1,0 +1,18 @@
+{
+  "name": "rust-ts-calculator",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "vite build",
+    "tauri": "tauri",
+    "test": "node --experimental-strip-types --test tests/logic.test.ts"
+  },
+  "dependencies": {
+    "@tauri-apps/api": "^2.0.0"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.12.4",
+    "typescript": "^5.6.0",
+    "vite": "^6.0.0"
+  }
+}

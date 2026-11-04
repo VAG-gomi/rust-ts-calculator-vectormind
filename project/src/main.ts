@@ -1,0 +1,10 @@
+import { invoke } from '@tauri-apps/api/core';
+import { buildExpression, formatResult, validateNumber, type Operation, type HistoryEntry } from './logic';
+import './style.css';
+
+const app = document.querySelector<HTMLDivElement>('#app')!;
+app.innerHTML = `<section><p class="eyebrow">RUST ENGINE / TYPESCRIPT UI</p><h1>Calculator</h1><div class="card"><select id="operation"><option value="add">Add</option><option value="subtract">Subtract</option><option value="multiply">Multiply</option><option value="divide">Divide</option><option value="power">Power</option><option value="modulo">Modulo</option><option value="sqrt">Square root</option></select><input id="a" inputmode="decimal" placeholder="First number"/><input id="b" inputmode="decimal" placeholder="Second number (not needed for sqrt)"/><button id="calculate">Calculate</button><output id="result">Ready.</output></div><div class="history"><div class="history-head"><h2>Session history</h2><button id="refresh">Refresh</button></div><ol id="history-list"><li>No calculations in session history.</li></ol></div></section>`;
+const $ = <T extends Element>(selector: string) => document.querySelector<T>(selector)!;
+async function refreshHistory() { const history = await invoke<HistoryEntry[]>('get_history'); $('#history-list').innerHTML = history.length ? history.map(item => `<li>${item.expression} = ${formatResult(item.result)}</li>`).join('') : '<li>No calculations in session history.</li>'; }
+$('#calculate').addEventListener('click', async () => { try { const operation = ($('#operation') as HTMLSelectElement).value as Operation; const a = validateNumber(($('#a') as HTMLInputElement).value); const bField = ($('#b') as HTMLInputElement).value; const b = operation === 'sqrt' ? undefined : validateNumber(bField); const result = await invoke<number>('calculate', { operation, a, b }); $('#result').textContent = `${buildExpression(operation, a, b)} = ${formatResult(result)}`; await refreshHistory(); } catch (error) { $('#result').textContent = `Error: ${String(error)}`; } });
+$('#refresh').addEventListener('click', refreshHistory);
