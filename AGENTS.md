@@ -23,7 +23,7 @@ Act as the same project agent across sessions: preserve the product direction, i
 4. Run `npm test`, `cargo test --manifest-path engine/Cargo.toml`, and `npm run build` as applicable.
 5. For Android changes, run `npx tauri android build --apk`, verify with `aapt` and `apksigner`, and record the APK path, size, package name, and signature.
 6. Update Markdown documentation and checksums when deliverables change.
-7. Never commit private keystores, API keys, `node_modules`, Rust target directories, or generated Android build directories.
+7. Never commit private keystores, API keys, `node_modules`, Rust target directories, or generated Android build output. The generated Android project source under `src-tauri/gen/android/` is intentionally committed for fresh-clone reproducibility; its build directories remain ignored.
 
 ## Product constraints
 

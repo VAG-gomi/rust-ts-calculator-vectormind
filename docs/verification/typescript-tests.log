@@ -6,37 +6,37 @@ TAP version 13
 # Subtest: formats unary sqrt expressions
 ok 1 - formats unary sqrt expressions
   ---
-  duration_ms: 0.606607
+  duration_ms: 0.497101
   type: 'test'
   ...
 # Subtest: formats binary expressions
 ok 2 - formats binary expressions
   ---
-  duration_ms: 0.09279
+  duration_ms: 0.10601
   type: 'test'
   ...
 # Subtest: rejects invalid UI input
 ok 3 - rejects invalid UI input
   ---
-  duration_ms: 0.278122
+  duration_ms: 0.273743
   type: 'test'
   ...
 # Subtest: math AI computes a simple expression
 ok 4 - math AI computes a simple expression
   ---
-  duration_ms: 0.44197
+  duration_ms: 0.39
   type: 'test'
   ...
 # Subtest: math AI rejects non-math prompts
 ok 5 - math AI rejects non-math prompts
   ---
-  duration_ms: 0.131979
+  duration_ms: 0.118769
   type: 'test'
   ...
 # Subtest: math AI handles divide by zero cleanly
 ok 6 - math AI handles divide by zero cleanly
   ---
-  duration_ms: 0.161764
+  duration_ms: 0.228234
   type: 'test'
   ...
 1..6
@@ -47,4 +47,4 @@ ok 6 - math AI handles divide by zero cleanly
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 116.372716
+# duration_ms 90.287572

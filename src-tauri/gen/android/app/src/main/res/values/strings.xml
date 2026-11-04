@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">"Rust TS Calculator"</string>
+    <string name="main_activity_title">"Rust TS Calculator"</string>
+</resources>

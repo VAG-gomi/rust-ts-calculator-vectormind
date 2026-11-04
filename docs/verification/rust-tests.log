@@ -1,5 +1,11 @@
-[1m[92m   Compiling[0m calculator-engine v0.1.0 (/home/ubuntu/work/rust-ts-calculator/engine)
-[1m[92m    Finished[0m `test` profile [unoptimized + debuginfo] target(s) in 0.31s
+[1m[92m   Compiling[0m proc-macro2 v1.0.107
+[1m[92m   Compiling[0m unicode-ident v1.0.27
+[1m[92m   Compiling[0m quote v1.0.47
+[1m[92m   Compiling[0m thiserror v2.0.21
+[1m[92m   Compiling[0m syn v3.0.9
+[1m[92m   Compiling[0m thiserror-impl v2.0.21
+[1m[92m   Compiling[0m calculator-engine v0.1.0 (/home/ubuntu/work/rust-calculator-repository/engine)
+[1m[92m    Finished[0m `test` profile [unoptimized + debuginfo] target(s) in 2.11s
 [1m[92m     Running[0m unittests src/lib.rs (engine/target/debug/deps/calculator_engine-06c54c2c04068686)
 
 running 4 tests
@@ -9,6 +15,14 @@ test model::tests::trains_a_nonempty_next_token_model ... ok
 test model::tests::stays_math_only_and_solves ... ok
 
 test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+[1m[92m     Running[0m tests/model_eval.rs (engine/target/debug/deps/model_eval-7b1f2f681eeaf36d)
+
+running 2 tests
+test vector_mind_is_deterministic_for_fixed_prompts ... ok
+test vector_mind_evaluation_set ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 
 [1m[92m   Doc-tests[0m calculator_engine
 

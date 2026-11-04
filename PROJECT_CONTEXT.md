@@ -2,6 +2,8 @@
 
 Rust TS Calculator is an original Android calculator built with Tauri 2. The current product combines a Rust engine for add, subtract, multiply, divide, power, modulo, square root, errors, and session history with a TypeScript mobile-first SCI/CS/ENG interface.
 
+The generated Tauri Android project source is committed under `src-tauri/gen/android/`; only its build output is ignored. A fresh clone therefore has the native project scaffolding required for Android builds.
+
 VectorMind Mini is an original embedded small language model. It is a compact word-level transition model trained at startup from a hand-written math and computer-science corpus. It routes out-of-domain prompts, handles exact arithmetic through the engine, and gives bounded concept explanations for binary, hexadecimal, derivatives, integrals, powers, roots, and modulo. It makes no network requests and has no API key.
 
 The repository history is intentional:
