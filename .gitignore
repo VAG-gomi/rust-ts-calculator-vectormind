@@ -1,0 +1,8 @@
+node_modules/
+dist/
+engine/target/
+src-tauri/target/
+src-tauri/gen/
+*.keystore
+*.jks
+.env

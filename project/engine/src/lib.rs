@@ -1,5 +1,8 @@
 use thiserror::Error;
 
+mod model;
+pub use model::VectorMind;
+
 #[derive(Debug, Error, PartialEq)]
 pub enum CalculationError {
     #[error("Cannot divide by zero")]

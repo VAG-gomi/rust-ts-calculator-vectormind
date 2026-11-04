@@ -1,3 +1,4 @@
+use calculator_engine::VectorMind;
 use serde::Serialize;
 use std::sync::Mutex;
 use thiserror::Error;
@@ -71,13 +72,20 @@ pub fn get_history(state: State<'_, Mutex<CalculatorEngine>>) -> Result<Vec<Hist
     let engine = state.lock().map_err(|_| "Calculator state unavailable".to_string())?;
     Ok(engine.history().to_vec())
 }
+
+#[tauri::command]
+pub fn vector_mind_reply(prompt: String, state: State<'_, Mutex<VectorMind>>) -> Result<String, String> {
+    let model = state.lock().map_err(|_| "VectorMind state unavailable".to_string())?;
+    Ok(model.reply(&prompt))
+}
 }
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     tauri::Builder::<tauri::Wry>::default()
         .manage(Mutex::new(CalculatorEngine::default()))
-        .invoke_handler(tauri::generate_handler![commands::calculate, commands::get_history])
+        .manage(Mutex::new(VectorMind::new()))
+        .invoke_handler(tauri::generate_handler![commands::calculate, commands::get_history, commands::vector_mind_reply])
         .run(tauri::generate_context!())
         .expect("error while running Tauri application");
 }

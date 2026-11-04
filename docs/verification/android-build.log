@@ -1,0 +1,96 @@
+[1m[32m        Info[0m Using installed NDK: /home/ubuntu/Android/Sdk/ndk/27.2.12479018
+[1m[32m        Info[0m Looking up installed tauri packages to check mismatched versions...
+[1m[92m   Compiling[0m rust-ts-calculator v0.1.0 (/home/ubuntu/work/rust-ts-calculator/src-tauri)
+[1m[92m   Compiling[0m calculator-engine v0.1.0 (/home/ubuntu/work/rust-ts-calculator/engine)
+[1m[92m    Finished[0m `release` profile [optimized] target(s) in 7.22s
+[1m[32m        Info[0m symlinking lib "/home/ubuntu/work/rust-ts-calculator/src-tauri/target/aarch64-linux-android/release/libcalculator_lib.so" in jniLibs dir "/home/ubuntu/work/rust-ts-calculator/src-tauri/gen/android/app/src/main/jniLibs/arm64-v8a"
+[1m[32m        Info[0m "/home/ubuntu/work/rust-ts-calculator/src-tauri/target/aarch64-linux-android/release/libcalculator_lib.so" requires shared lib "libandroid.so"
+[1m[32m        Info[0m "/home/ubuntu/work/rust-ts-calculator/src-tauri/target/aarch64-linux-android/release/libcalculator_lib.so" requires shared lib "libdl.so"
+[1m[32m        Info[0m "/home/ubuntu/work/rust-ts-calculator/src-tauri/target/aarch64-linux-android/release/libcalculator_lib.so" requires shared lib "liblog.so"
+[1m[32m        Info[0m "/home/ubuntu/work/rust-ts-calculator/src-tauri/target/aarch64-linux-android/release/libcalculator_lib.so" requires shared lib "libm.so"
+[1m[32m        Info[0m "/home/ubuntu/work/rust-ts-calculator/src-tauri/target/aarch64-linux-android/release/libcalculator_lib.so" requires shared lib "libc.so"
+[1m[32m        Info[0m symlink at "/home/ubuntu/work/rust-ts-calculator/src-tauri/gen/android/app/src/main/jniLibs/arm64-v8a/libcalculator_lib.so" points to "/home/ubuntu/work/rust-ts-calculator/src-tauri/target/aarch64-linux-android/release/libcalculator_lib.so"
+[1m[32m        Info[0m symlink at "/home/ubuntu/work/rust-ts-calculator/src-tauri/gen/android/app/src/main/jniLibs/armeabi-v7a/libcalculator_lib.so" points to "/home/ubuntu/work/rust-ts-calculator/src-tauri/target/armv7-linux-androideabi/release/libcalculator_lib.so"
+[1m[32m        Info[0m symlink at "/home/ubuntu/work/rust-ts-calculator/src-tauri/gen/android/app/src/main/jniLibs/x86/libcalculator_lib.so" points to "/home/ubuntu/work/rust-ts-calculator/src-tauri/target/i686-linux-android/release/libcalculator_lib.so"
+[1m[32m        Info[0m symlink at "/home/ubuntu/work/rust-ts-calculator/src-tauri/gen/android/app/src/main/jniLibs/x86_64/libcalculator_lib.so" points to "/home/ubuntu/work/rust-ts-calculator/src-tauri/target/x86_64-linux-android/release/libcalculator_lib.so"
+
+> tauri
+> tauri android android-studio-script --release --target aarch64
+
+
+> tauri
+> tauri android android-studio-script --release --target x86_64
+
+
+> tauri
+> tauri android android-studio-script --release --target i686
+
+
+> tauri
+> tauri android android-studio-script --release --target armv7
+
+[1m[32m        Info[0m connection; remote_addr=127.0.0.1:42630 conn_id=0
+[1m[32m        Info[0m connection; remote_addr=127.0.0.1:42632 conn_id=1
+[1m[32m        Info[0m connection; remote_addr=127.0.0.1:42638 conn_id=2
+[1m[32m        Info[0m connection; remote_addr=127.0.0.1:42644 conn_id=3
+[1m[32m        Info[0m Using installed NDK: /home/ubuntu/Android/Sdk/ndk/27.2.12479018
+[1m[32m        Info[0m Using installed NDK: /home/ubuntu/Android/Sdk/ndk/27.2.12479018
+[1m[32m        Info[0m Using installed NDK: /home/ubuntu/Android/Sdk/ndk/27.2.12479018
+[1m[32m        Info[0m Using installed NDK: /home/ubuntu/Android/Sdk/ndk/27.2.12479018
+[1m[92m    Blocking[0m waiting for file lock on package cache
+[1m[92m    Blocking[0m waiting for file lock on package cache
+[1m[92m    Blocking[0m waiting for file lock on package cache
+[1m[92m    Blocking[0m waiting for file lock on package cache
+[1m[92m    Blocking[0m waiting for file lock on package cache
+[1m[92m    Blocking[0m waiting for file lock on package cache
+[1m[92m    Blocking[0m waiting for file lock on package cache
+[1m[92m    Blocking[0m waiting for file lock on package cache
+[1m[92m    Blocking[0m waiting for file lock on package cache
+[1m[92m    Blocking[0m waiting for file lock on package cache
+[1m[92m    Blocking[0m waiting for file lock on package cache
+[1m[92m    Blocking[0m waiting for file lock on package cache
+[1m[92m    Blocking[0m waiting for file lock on package cache
+[1m[92m    Blocking[0m waiting for file lock on build directory
+[1m[92m    Blocking[0m waiting for file lock on build directory
+[1m[92m    Blocking[0m waiting for file lock on build directory
+[1m[92m   Compiling[0m rust-ts-calculator v0.1.0 (/home/ubuntu/work/rust-ts-calculator/src-tauri)
+[1m[92m   Compiling[0m calculator-engine v0.1.0 (/home/ubuntu/work/rust-ts-calculator/engine)
+[1m[92m    Finished[0m `release` profile [optimized] target(s) in 7.38s
+[1m[32m        Info[0m symlinking lib "/home/ubuntu/work/rust-ts-calculator/src-tauri/target/i686-linux-android/release/libcalculator_lib.so" in jniLibs dir "/home/ubuntu/work/rust-ts-calculator/src-tauri/gen/android/app/src/main/jniLibs/x86"
+[1m[32m        Info[0m "/home/ubuntu/work/rust-ts-calculator/src-tauri/target/i686-linux-android/release/libcalculator_lib.so" requires shared lib "libandroid.so"
+[1m[32m        Info[0m "/home/ubuntu/work/rust-ts-calculator/src-tauri/target/i686-linux-android/release/libcalculator_lib.so" requires shared lib "libdl.so"
+[1m[32m        Info[0m "/home/ubuntu/work/rust-ts-calculator/src-tauri/target/i686-linux-android/release/libcalculator_lib.so" requires shared lib "liblog.so"
+[1m[32m        Info[0m "/home/ubuntu/work/rust-ts-calculator/src-tauri/target/i686-linux-android/release/libcalculator_lib.so" requires shared lib "libm.so"
+[1m[32m        Info[0m "/home/ubuntu/work/rust-ts-calculator/src-tauri/target/i686-linux-android/release/libcalculator_lib.so" requires shared lib "libc.so"
+[1m[92m   Compiling[0m rust-ts-calculator v0.1.0 (/home/ubuntu/work/rust-ts-calculator/src-tauri)
+[1m[92m   Compiling[0m calculator-engine v0.1.0 (/home/ubuntu/work/rust-ts-calculator/engine)
+[1m[92m    Finished[0m `release` profile [optimized] target(s) in 14.08s
+[1m[32m        Info[0m symlinking lib "/home/ubuntu/work/rust-ts-calculator/src-tauri/target/x86_64-linux-android/release/libcalculator_lib.so" in jniLibs dir "/home/ubuntu/work/rust-ts-calculator/src-tauri/gen/android/app/src/main/jniLibs/x86_64"
+[1m[32m        Info[0m "/home/ubuntu/work/rust-ts-calculator/src-tauri/target/x86_64-linux-android/release/libcalculator_lib.so" requires shared lib "libandroid.so"
+[1m[32m        Info[0m "/home/ubuntu/work/rust-ts-calculator/src-tauri/target/x86_64-linux-android/release/libcalculator_lib.so" requires shared lib "libdl.so"
+[1m[32m        Info[0m "/home/ubuntu/work/rust-ts-calculator/src-tauri/target/x86_64-linux-android/release/libcalculator_lib.so" requires shared lib "liblog.so"
+[1m[32m        Info[0m "/home/ubuntu/work/rust-ts-calculator/src-tauri/target/x86_64-linux-android/release/libcalculator_lib.so" requires shared lib "libm.so"
+[1m[32m        Info[0m "/home/ubuntu/work/rust-ts-calculator/src-tauri/target/x86_64-linux-android/release/libcalculator_lib.so" requires shared lib "libc.so"
+[1m[92m   Compiling[0m calculator-engine v0.1.0 (/home/ubuntu/work/rust-ts-calculator/engine)
+[1m[92m   Compiling[0m rust-ts-calculator v0.1.0 (/home/ubuntu/work/rust-ts-calculator/src-tauri)
+[1m[92m    Finished[0m `release` profile [optimized] target(s) in 20.29s
+[1m[32m        Info[0m symlinking lib "/home/ubuntu/work/rust-ts-calculator/src-tauri/target/armv7-linux-androideabi/release/libcalculator_lib.so" in jniLibs dir "/home/ubuntu/work/rust-ts-calculator/src-tauri/gen/android/app/src/main/jniLibs/armeabi-v7a"
+[1m[32m        Info[0m "/home/ubuntu/work/rust-ts-calculator/src-tauri/target/armv7-linux-androideabi/release/libcalculator_lib.so" requires shared lib "libandroid.so"
+[1m[32m        Info[0m "/home/ubuntu/work/rust-ts-calculator/src-tauri/target/armv7-linux-androideabi/release/libcalculator_lib.so" requires shared lib "libdl.so"
+[1m[32m        Info[0m "/home/ubuntu/work/rust-ts-calculator/src-tauri/target/armv7-linux-androideabi/release/libcalculator_lib.so" requires shared lib "liblog.so"
+[1m[32m        Info[0m "/home/ubuntu/work/rust-ts-calculator/src-tauri/target/armv7-linux-androideabi/release/libcalculator_lib.so" requires shared lib "libm.so"
+[1m[32m        Info[0m "/home/ubuntu/work/rust-ts-calculator/src-tauri/target/armv7-linux-androideabi/release/libcalculator_lib.so" requires shared lib "libc.so"
+[1m[92m   Compiling[0m rust-ts-calculator v0.1.0 (/home/ubuntu/work/rust-ts-calculator/src-tauri)
+[1m[92m    Finished[0m `release` profile [optimized] target(s) in 26.25s
+[1m[32m        Info[0m symlinking lib "/home/ubuntu/work/rust-ts-calculator/src-tauri/target/aarch64-linux-android/release/libcalculator_lib.so" in jniLibs dir "/home/ubuntu/work/rust-ts-calculator/src-tauri/gen/android/app/src/main/jniLibs/arm64-v8a"
+[1m[32m        Info[0m "/home/ubuntu/work/rust-ts-calculator/src-tauri/target/aarch64-linux-android/release/libcalculator_lib.so" requires shared lib "libandroid.so"
+[1m[32m        Info[0m "/home/ubuntu/work/rust-ts-calculator/src-tauri/target/aarch64-linux-android/release/libcalculator_lib.so" requires shared lib "libdl.so"
+[1m[32m        Info[0m "/home/ubuntu/work/rust-ts-calculator/src-tauri/target/aarch64-linux-android/release/libcalculator_lib.so" requires shared lib "liblog.so"
+[1m[32m        Info[0m "/home/ubuntu/work/rust-ts-calculator/src-tauri/target/aarch64-linux-android/release/libcalculator_lib.so" requires shared lib "libm.so"
+[1m[32m        Info[0m "/home/ubuntu/work/rust-ts-calculator/src-tauri/target/aarch64-linux-android/release/libcalculator_lib.so" requires shared lib "libc.so"
+Configuration cache entry reused.
+[1m[32m    Finished[0m 1 APK at:
+        /home/ubuntu/work/rust-ts-calculator/src-tauri/gen/android/app/build/outputs/apk/universal/release/app-universal-release-unsigned.apk
+
+
+BUILD_EXIT_STATUS=

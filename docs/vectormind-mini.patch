@@ -1,0 +1,89 @@
+--- baseline/engine/src/lib.rs
++++ vectormind/engine/src/lib.rs
+@@ -1,5 +1,8 @@
+ use thiserror::Error;
+ 
++mod model;
++pub use model::VectorMind;
++
+ #[derive(Debug, Error, PartialEq)]
+ pub enum CalculationError {
+     #[error("Cannot divide by zero")]
+--- baseline/src-tauri/Cargo.toml
++++ vectormind/src-tauri/Cargo.toml
+@@ -11,6 +11,7 @@
+ tauri-build = { version = "2", features = [] }
+ 
+ [dependencies]
++calculator-engine = { path = "../engine" }
+ serde = { version = "1", features = ["derive"] }
+ serde_json = "1"
+ tauri = { version = "2", default-features = false, features = ["wry"] }
+--- baseline/src-tauri/src/lib.rs
++++ vectormind/src-tauri/src/lib.rs
+@@ -1,3 +1,4 @@
++use calculator_engine::VectorMind;
+ use serde::Serialize;
+ use std::sync::Mutex;
+ use thiserror::Error;
+@@ -71,13 +72,20 @@
+     let engine = state.lock().map_err(|_| "Calculator state unavailable".to_string())?;
+     Ok(engine.history().to_vec())
+ }
++
++#[tauri::command]
++pub fn vector_mind_reply(prompt: String, state: State<'_, Mutex<VectorMind>>) -> Result<String, String> {
++    let model = state.lock().map_err(|_| "VectorMind state unavailable".to_string())?;
++    Ok(model.reply(&prompt))
++}
+ }
+ 
+ #[cfg_attr(mobile, tauri::mobile_entry_point)]
+ pub fn run() {
+     tauri::Builder::<tauri::Wry>::default()
+         .manage(Mutex::new(CalculatorEngine::default()))
+-        .invoke_handler(tauri::generate_handler![commands::calculate, commands::get_history])
++        .manage(Mutex::new(VectorMind::new()))
++        .invoke_handler(tauri::generate_handler![commands::calculate, commands::get_history, commands::vector_mind_reply])
+         .run(tauri::generate_context!())
+         .expect("error while running Tauri application");
+ }
+--- baseline/src/main.ts
++++ vectormind/src/main.ts
+@@ -1,5 +1,5 @@
+ import { invoke } from '@tauri-apps/api/core';
+-import { buildExpression, formatResult, getMathAiResponse, validateNumber, type AppMode, type Operation, type HistoryEntry } from './logic';
++import { buildExpression, formatResult, validateNumber, type AppMode, type Operation, type HistoryEntry } from './logic';
+ import './style.css';
+ 
+ const app = document.querySelector<HTMLDivElement>('#app')!;
+@@ -10,7 +10,7 @@
+     <section class="display-panel"><div class="display-meta"><span id="display-label">READY / SCIENTIFIC</span><button id="clear" class="text-button">CLEAR</button></div><div id="expression" class="expression">0</div><output id="result" class="result">Enter values below</output></section>
+     <section class="inputs"><label><span>A</span><input id="a" inputmode="decimal" placeholder="0" /></label><div id="operator-badge" class="operator-badge">+</div><label><span>B</span><input id="b" inputmode="decimal" placeholder="0" /></label></section>
+     <section class="keypad" aria-label="Calculator keypad"><button class="key function" data-function="sqrt">√</button><button class="key function" data-function="square">x²</button><button class="key function" data-function="power">xʸ</button><button class="key function" data-function="modulo">mod</button><button class="key operator" data-op="divide">÷</button><button class="key" data-digit="7">7</button><button class="key" data-digit="8">8</button><button class="key" data-digit="9">9</button><button class="key operator" data-op="multiply">×</button><button class="key" data-digit="4">4</button><button class="key" data-digit="5">5</button><button class="key" data-digit="6">6</button><button class="key operator" data-op="subtract">−</button><button class="key" data-digit="1">1</button><button class="key" data-digit="2">2</button><button class="key" data-digit="3">3</button><button class="key operator" data-op="add">+</button><button class="key secondary" data-digit="0">0</button><button class="key secondary" data-digit=".">.</button><button class="key equals" id="calculate">=</button></section>
+-    <section class="ai-panel"><div class="panel-heading"><div><p class="kicker lime">MATH AI / LOCAL COPILOT</p><h2>Ask the math engine</h2></div><span class="ai-chip">MATH ONLY</span></div><div class="ai-input-row"><input id="ai-prompt" placeholder="Try: sqrt 144, 2^8, binary 1010" /><button id="ask-ai">ASK</button></div><div class="ai-suggestions"><button data-prompt="sqrt 144">sqrt 144</button><button data-prompt="2^8">2^8</button><button data-prompt="binary 1010">binary 1010</button></div><pre id="ai-answer" class="ai-answer">Offline math copilot ready. It does not answer non-math prompts.</pre></section>
++    <section class="ai-panel"><div class="panel-heading"><div><p class="kicker lime">VECTORMIND MINI / EMBEDDED MODEL</p><h2>Ask the local model</h2></div><span class="ai-chip">MATH + CS</span></div><div class="ai-input-row"><input id="ai-prompt" placeholder="Try: sqrt 144, 2^8, binary 1010" /><button id="ask-ai">ASK</button></div><div class="ai-suggestions"><button data-prompt="sqrt 144">sqrt 144</button><button data-prompt="2^8">2^8</button><button data-prompt="binary 1010">binary 1010</button></div><pre id="ai-answer" class="ai-answer">VectorMind Mini is loaded locally. It answers math and CS questions only.</pre></section>
+     <section class="history-panel"><div class="panel-heading"><div><p class="kicker">SESSION LOG</p><h2>Recent calculations</h2></div><button id="refresh" class="text-button">REFRESH</button></div><ol id="history-list"><li>No calculations in this session.</li></ol></section>
+   </main>`;
+ 
+@@ -32,5 +32,6 @@
+ document.querySelectorAll('[data-op]').forEach(button => button.addEventListener('click', () => selectOperation((button as HTMLElement).dataset.op as Operation)));
+ document.querySelectorAll('[data-function]').forEach(button => button.addEventListener('click', () => { const fn = (button as HTMLElement).dataset.function; if (fn === 'sqrt') selectOperation('sqrt'); if (fn === 'square') { selectOperation('power'); ($<HTMLInputElement>('#b')).value = '2'; } if (fn === 'power') selectOperation('power'); if (fn === 'modulo') selectOperation('modulo'); }));
+ $('#a').addEventListener('focus', () => { activeInput = 'a'; }); $('#b').addEventListener('focus', () => { activeInput = 'b'; }); $('#calculate').addEventListener('click', calculate); $('#refresh').addEventListener('click', refreshHistory); $('#clear').addEventListener('click', () => { ($<HTMLInputElement>('#a')).value = ''; ($<HTMLInputElement>('#b')).value = ''; setExpression('0'); $('#result').textContent = 'Enter values below'; });
+-$('#ask-ai').addEventListener('click', () => { const prompt = ($<HTMLInputElement>('#ai-prompt')).value; $('#ai-answer').textContent = getMathAiResponse(prompt); }); document.querySelectorAll('[data-prompt]').forEach(button => button.addEventListener('click', () => { const prompt = (button as HTMLElement).dataset.prompt!; ($<HTMLInputElement>('#ai-prompt')).value = prompt; $('#ai-answer').textContent = getMathAiResponse(prompt); }));
++async function askVectorMind(prompt: string) { $('#ai-answer').textContent = 'VectorMind is thinking…'; try { $('#ai-answer').textContent = await invoke<string>('vector_mind_reply', { prompt }); } catch (error) { $('#ai-answer').textContent = `Model error: ${String(error)}`; } }
++$('#ask-ai').addEventListener('click', () => askVectorMind(($<HTMLInputElement>('#ai-prompt')).value)); document.querySelectorAll('[data-prompt]').forEach(button => button.addEventListener('click', () => { const prompt = (button as HTMLElement).dataset.prompt!; ($<HTMLInputElement>('#ai-prompt')).value = prompt; askVectorMind(prompt); }));
+ refreshHistory().catch(() => undefined);
+--- baseline/README.md
++++ vectormind/README.md
+@@ -10,6 +10,10 @@
+ 
+ The main screen is organized around the result display: SCI, CS, and ENG modes; A/B input lanes; a scientific keypad with roots, powers, modulo, and operators; and a session log. The `MATH AI / LOCAL COPILOT` panel handles arithmetic, roots, number bases, and math rules while rejecting non-math prompts. It is local and does not embed an API key.
+ 
++## VectorMind Mini
++
++The calculator now includes an original embedded small language model called **VectorMind Mini**. It is a compact word-level next-token model trained at startup from a hand-written math and computer-science micro-corpus. A strict domain router keeps it focused on math, engineering, and number systems; exact calculator paths handle arithmetic and domain errors, while bounded generation supplies short concept explanations. It is intentionally not a general chatbot and makes no network requests.
++
+ ## Tests
+ 
+ With Node 22+ and Rust installed:

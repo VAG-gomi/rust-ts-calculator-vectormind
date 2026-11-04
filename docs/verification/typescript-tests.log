@@ -1,0 +1,50 @@
+
+> test
+> node --experimental-strip-types --test tests/logic.test.ts
+
+TAP version 13
+# Subtest: formats unary sqrt expressions
+ok 1 - formats unary sqrt expressions
+  ---
+  duration_ms: 0.606607
+  type: 'test'
+  ...
+# Subtest: formats binary expressions
+ok 2 - formats binary expressions
+  ---
+  duration_ms: 0.09279
+  type: 'test'
+  ...
+# Subtest: rejects invalid UI input
+ok 3 - rejects invalid UI input
+  ---
+  duration_ms: 0.278122
+  type: 'test'
+  ...
+# Subtest: math AI computes a simple expression
+ok 4 - math AI computes a simple expression
+  ---
+  duration_ms: 0.44197
+  type: 'test'
+  ...
+# Subtest: math AI rejects non-math prompts
+ok 5 - math AI rejects non-math prompts
+  ---
+  duration_ms: 0.131979
+  type: 'test'
+  ...
+# Subtest: math AI handles divide by zero cleanly
+ok 6 - math AI handles divide by zero cleanly
+  ---
+  duration_ms: 0.161764
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 116.372716

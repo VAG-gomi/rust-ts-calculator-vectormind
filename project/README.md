@@ -10,6 +10,10 @@ The engine supports add, subtract, multiply, divide, power, modulo, and square r
 
 The main screen is organized around the result display: SCI, CS, and ENG modes; A/B input lanes; a scientific keypad with roots, powers, modulo, and operators; and a session log. The `MATH AI / LOCAL COPILOT` panel handles arithmetic, roots, number bases, and math rules while rejecting non-math prompts. It is local and does not embed an API key.
 
+## VectorMind Mini
+
+The calculator now includes an original embedded small language model called **VectorMind Mini**. It is a compact word-level next-token model trained at startup from a hand-written math and computer-science micro-corpus. A strict domain router keeps it focused on math, engineering, and number systems; exact calculator paths handle arithmetic and domain errors, while bounded generation supplies short concept explanations. It is intentionally not a general chatbot and makes no network requests.
+
 ## Tests
 
 With Node 22+ and Rust installed:
