@@ -1,10 +1,14 @@
 # Rust TS Calculator
 
-An original Android calculator implementation using Tauri 2: Rust owns arithmetic, error rules, and in-memory session history; TypeScript renders the interface and validates UI input. It does not copy the Python project.
+An original Android calculator implementation using Tauri 2: Rust owns arithmetic, error rules, and in-memory session history; TypeScript renders a mobile-first CS/engineering interface. It does not copy the Python project.
 
 ## Behavior
 
 The engine supports add, subtract, multiply, divide, power, modulo, and square root. Divide-by-zero, modulo-by-zero, and negative square-root inputs return clean errors. Successful calculations are recorded in the current session; an empty session displays `No calculations in session history.`
+
+## Interface
+
+The main screen is organized around the result display: SCI, CS, and ENG modes; A/B input lanes; a scientific keypad with roots, powers, modulo, and operators; and a session log. The `MATH AI / LOCAL COPILOT` panel handles arithmetic, roots, number bases, and math rules while rejecting non-math prompts. It is local and does not embed an API key.
 
 ## Tests
 
@@ -13,7 +17,7 @@ With Node 22+ and Rust installed:
 ```sh
 npm install
 npm test
-cargo test --manifest-path src-tauri/Cargo.toml
+cargo test --manifest-path engine/Cargo.toml
 ```
 
 ## Android APK build
